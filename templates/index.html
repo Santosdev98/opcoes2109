@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block produtos %}
+<ul>
+    {% for produto in produtos %}
+    <li><a href="/?produto={{ produto }}">{{ produto }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}
+
+{% block missao %}
+<div class="missao-box">
+    <h2>Missão</h2>
+    <p>Tranformar a imagem da sua equipe, oferecendo uniformes com garantia de Qualidade, Preço acessivel, Agilidade nos prazos. </p>
+</div>
+{% endblock %}
+
+{% block imagens_produto %}
+{% if produto_selecionado %}
+    <h3>{{ produto_selecionado }}</h3>
+    <div class="galeria-produtos">
+        {% for img in imagens %}
+        <div class="produto-item">
+            <img src="{{ url_for('static', filename='img/' + img.img) }}" alt="{{ produto_selecionado }}" class="img-ampliavel" onclick="ampliarImagem(this)">
+            <input type="text" placeholder="Preço" class="preco-input" value="{{ img.preco }}" readonly>
+            <a href="{{ url_for('pagamento') }}?produto={{ produto_selecionado }}&preco={{ img.preco }}&imagem={{ img.img }}" class="btn btn-pagar" style="margin-top:8px;">Comprar</a>
+        </div>
+        {% endfor %}
+    </div>
+    <!-- Modal para ampliar imagem (fora do loop) -->
+    <div id="modal-imagem" class="modal-imagem" onclick="fecharModal()" style="display:none;">
+        <span class="fechar" onclick="fecharModal()">&times;</span>
+        <img class="modal-conteudo" id="img-modal">
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+function ampliarImagem(img) {
+  var modal = document.getElementById('modal-imagem');
+  var modalImg = document.getElementById('img-modal');
+  modal.style.display = "block";
+  modalImg.src = img.src;
+}
+function fecharModal() {
+  document.getElementById('modal-imagem').style.display = "none";
+}
+</script>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Opções & Estilo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-title">Opções & Estilo</div>
+        <div class="header-buttons">
+            <a href="https://wa.me/" target="_blank" class="btn btn-whatsapp">WhatsApp</a>
+            <a href="{{ url_for('login') }}" class="btn btn-login">Login</a>
+            <a href="{{ url_for('cadastro') }}" class="btn btn-cadastro">Realizar Cadastro</a>
+        </div>
+    </header>
+    <nav class="menu-voltar">
+        <a href="{{ url_for('index') }}">&larr; Voltar ao menu inicial</a>
+    </nav>
+    <main>
+        <div class="container">
+            <aside class="produtos-lista">
+                {% block produtos %}{% endblock %}
+            </aside>
+            <div class="imagem-central">
+                <img src="{{ url_for('static', filename='img/credibilidade.jpg.jpeg') }}" alt="Produtos da confecção">
+            </div>
+            <section class="flex-missao">
+                {% block missao %}{% endblock %}
+            </section>
+        </div>
+        <div class="produtos-imagens">
+            {% block imagens_produto %}{% endblock %}
+        </div>
+    </main>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
